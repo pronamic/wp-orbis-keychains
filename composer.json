@@ -29,6 +29,10 @@
 			"vendor/bin/wp i18n make-mo ./build/orbis-keychains/languages/",
 			"vendor/bin/wp dist-archive ./build/orbis-keychains/ --plugin-dirname=orbis-keychains --force"
 		],
+		"deploy": [
+			"Composer\\Config::disableProcessTimeout",
+			"DEPLOYER_IMPORT=${DEPLOYER_IMPORT:-$HOME/deployer.php} vendor/bin/dep deploy"
+		],
 		"dist-archive": "wp dist-archive . --plugin-dirname=orbis-keychains",
 		"make-pot": [
 			"@build",
